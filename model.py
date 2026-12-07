@@ -21,7 +21,6 @@ def load_mnist(n_train=10000, n_test=2000):
         X_test = data["x_test"][:n_test]
         y_test = data["y_test"][:n_test]
 
-    # 展平、转换类型并归一化
     X_train = X_train.reshape(-1, 784).astype(np.float32)
     X_test = X_test.reshape(-1, 784).astype(np.float32)
     y_train = y_train.astype(np.int64)
