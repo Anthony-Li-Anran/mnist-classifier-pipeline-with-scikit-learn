@@ -135,8 +135,10 @@ def multiclass_cv_accuracy(model, X, y, cv=3):
     # TODO: mean cross_val_score accuracy as a float.
     return float(cross_val_score(model, X, y, cv=cv, scoring="accuracy").mean())
 
-# Step 12 - normalized_confusion (not yet solved)
-# TODO: implement
+# Step 12 - normalized_confusion
+def normalized_confusion(y_true, y_pred):
+    # TODO: 10x10 confusion matrix normalized over true classes (rows sum to 1).
+    return confusion_matrix(y_true, y_pred, labels=list(range(10)), normalize="true")
 
 # Step 13 - most_confused_pairs (not yet solved)
 # TODO: implement
