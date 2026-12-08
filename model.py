@@ -140,8 +140,17 @@ def normalized_confusion(y_true, y_pred):
     # TODO: 10x10 confusion matrix normalized over true classes (rows sum to 1).
     return confusion_matrix(y_true, y_pred, labels=list(range(10)), normalize="true")
 
-# Step 13 - most_confused_pairs (not yet solved)
-# TODO: implement
+# Step 13 - most_confused_pairs
+def most_confused_pairs(cm, k=3):
+    # TODO: top-k off-diagonal (true, predicted, rate) tuples, rate rounded to 3 decimals.
+    off = cm.copy()
+    np.fill_diagonal(off, 0)
+    idx = np.argsort(off, axis=None)[::-1][:k]
+    rows, cols = np.unravel_index(idx, off.shape)
+
+    return [
+        (int(i), int(j), round(float(off[i, j]), 3))
+        for i, j in zip(rows, cols)]
 
 # Step 14 - multilabel_targets (not yet solved)
 # TODO: implement
