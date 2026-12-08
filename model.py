@@ -152,8 +152,10 @@ def most_confused_pairs(cm, k=3):
         (int(i), int(j), round(float(off[i, j]), 3))
         for i, j in zip(rows, cols)]
 
-# Step 14 - multilabel_targets (not yet solved)
-# TODO: implement
+# Step 14 - multilabel_targets
+def multilabel_targets(y):
+    # TODO: (n, 2) boolean array: [y >= 7, y is odd].
+    return np.c_[y >= 7, y % 2 == 1]
 
 # Step 15 - multilabel_knn (not yet solved)
 # TODO: implement
